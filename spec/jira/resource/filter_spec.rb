@@ -84,7 +84,7 @@ describe JIRA::Resource::Filter do
   end
 
   it 'returns issues' do
-    expect(filter).to be_present
+    expect(filter).not_to be_nil
     allow(client).to receive(:options).and_return(rest_base_path: 'localhost')
     expect(client).to receive(:get)
       .with("localhost/search/jql?jql=#{CGI.escape(filter.jql)}")

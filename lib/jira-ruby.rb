@@ -2,16 +2,11 @@
 
 $LOAD_PATH << __dir__
 
-require 'active_support'
-require 'active_support/inflector'
-ActiveSupport::Inflector.inflections do |inflector|
-  inflector.singular(/status$/, 'status')
-end
-
 require 'jira/base'
 require 'jira/base_factory'
 require 'jira/has_many_proxy'
 require 'jira/http_error'
+require 'jira/inflector'
 
 require 'jira/resource/user'
 require 'jira/resource/watcher'

@@ -61,7 +61,7 @@ module JIRA
       #   - startAt ~ base index, starts at 0
       def sprints(options = {})
         # options.reverse_merge!(DEFAULT_OPTIONS)
-        response = client.get(path_base(client) + "/board/#{id}/sprint?#{options.to_query}")
+        response = client.get(path_base(client) + "/board/#{id}/sprint?#{hash_to_query_string(options)}")
         json = self.class.parse_json(response.body)
         json['values'].map do |sprint|
           sprint['rapidview_id'] = id

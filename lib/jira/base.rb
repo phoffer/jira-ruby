@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require 'active_support/core_ext/string'
-require 'active_support/inflector'
 require 'set'
 
 module JIRA
@@ -96,7 +94,7 @@ module JIRA
     def self.all(client, options = {})
       response = client.get(collection_path(client))
       json = parse_json(response.body)
-      json = json[endpoint_name.pluralize] if collection_attributes_are_nested
+      json = json[Inflector.pluralize(endpoint_name)] if collection_attributes_are_nested
       json.map do |attrs|
         new(client, { attrs: }.merge(options))
       end
@@ -195,7 +193,7 @@ module JIRA
     #                       # => Looks for {"foo":{"bar":{"baz":{"child":{}}}}}
     def self.has_one(resource, options = {})
       attribute_key = options[:attribute_key] || resource.to_s
-      child_class = options[:class] || "JIRA::Resource::#{resource.to_s.classify}".constantize
+      child_class = options[:class] || Inflector.constantize("JIRA::Resource::#{Inflector.classify(resource.to_s)}")
       define_method(resource) do
         attribute = maybe_nested_attribute(attribute_key, options[:nested_under])
         return nil unless attribute
@@ -247,7 +245,7 @@ module JIRA
     #                       # => Looks for {"foo":{"bar":{"baz":{"children":{}}}}}
     def self.has_many(collection, options = {})
       attribute_key = options[:attribute_key] || collection.to_s
-      child_class = options[:class] || "JIRA::Resource::#{collection.to_s.classify}".constantize
+      child_class = options[:class] || Inflector.constantize("JIRA::Resource::#{Inflector.classify(collection.to_s)}")
       self_class_basename = name.split('::').last.downcase.to_sym
       define_method(collection) do
         child_class_options = { self_class_basename => self }

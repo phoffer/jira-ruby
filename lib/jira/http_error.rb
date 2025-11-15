@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'forwardable'
-require 'active_support/core_ext/object'
 
 module JIRA
   class HTTPError < StandardError
@@ -12,7 +11,15 @@ module JIRA
 
     def initialize(response)
       @response = response
-      @message = response.try(:message).presence || response.try(:body)
+      @message = parse_message(response)
+    end
+
+    def parse_message(response)
+      if response.respond_to?(:message) && !response.message.empty?
+        response.message
+      elsif response.respond_to?(:body)
+        response.body
+      end
     end
   end
 end

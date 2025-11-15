@@ -39,7 +39,7 @@ end
 
 def build_receiver
   if defined?(belongs_to)
-    belongs_to.send(described_class.endpoint_name.pluralize.to_sym)
+    belongs_to.send(JIRA::Inflector.pluralize(described_class.endpoint_name).to_sym)
   else
     client.send(class_basename)
   end

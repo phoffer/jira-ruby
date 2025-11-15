@@ -1,5 +1,4 @@
 require 'spec_helper'
-require 'active_support/core_ext/hash'
 
 describe JIRA::Resource::Board do
   class JIRAResourceDelegation < SimpleDelegator # :nodoc:

@@ -7,6 +7,17 @@ require 'pry'
 Dir['./spec/support/**/*.rb'].each { |f| require f }
 
 require 'jira-ruby'
+require 'json'
+
+class Object
+  def to_json
+    if respond_to?(:to_hash)
+      JSON.generate to_hash
+    else
+      JSON.generate instance_values
+    end
+  end
+end
 
 RSpec.configure do |config|
   config.extend ClientsHelper
